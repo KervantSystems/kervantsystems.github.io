@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Paleta y tipografías del manual de marca de Kervant Systems */
+@theme inline {
+  --color-marino: #0b1f44;
+  --color-azul: #0066ff;
+  --color-azul-oscuro: #0052cc;
+  --color-cian: #00d4ff;
+  --color-gris: #94a3b8;
+  --color-nieve: #f8fafc;
+  --color-grafito: #172033;
+  --color-linea: #e2e8f0;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-nieve);
+  color: var(--color-grafito);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titulo);
+}
+
+@layer components {
+  .seccion {
+    @apply mx-auto max-w-6xl px-5 py-20;
+  }
+  .boton {
+    @apply inline-flex items-center justify-center rounded-lg bg-azul px-5 py-3 font-medium text-white transition hover:bg-azul-oscuro;
+  }
+  .boton-contorno {
+    @apply inline-flex items-center justify-center rounded-lg border border-white/30 px-5 py-3 font-medium text-white transition hover:bg-white/10;
+  }
+  .boton-claro {
+    @apply inline-flex items-center justify-center rounded-lg border border-linea bg-white px-5 py-3 font-medium text-marino transition hover:border-azul;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

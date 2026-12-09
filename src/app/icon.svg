@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="KERVANT">
+<title>KERVANT</title>
+<rect width="1024" height="1024" rx="230" fill="#0B1F44"/>
+<g transform="translate(77.19 181.17) scale(3.15077)">
+  <defs>
+    
+    <linearGradient id="top-left-facet" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0979FF" />
+      <stop offset="100%" stop-color="#1DA1FF" />
+    </linearGradient>
+
+    
+    <linearGradient id="top-right-facet" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0560EB" />
+      <stop offset="100%" stop-color="#158EFF" />
+    </linearGradient>
+
+    
+    <linearGradient id="bar-left-tip" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A7BFF" />
+      <stop offset="100%" stop-color="#1D9BFF" />
+    </linearGradient>
+
+    
+    <linearGradient id="bar-mid" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0052EB" />
+      <stop offset="100%" stop-color="#0E82FA" />
+    </linearGradient>
+
+    
+    <linearGradient id="bar-top-right" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#118BFF" />
+      <stop offset="100%" stop-color="#38DEFF" />
+    </linearGradient>
+
+    
+    <linearGradient id="bottom-leg" x1="15%" y1="15%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#0763F2" />
+      <stop offset="100%" stop-color="#1CA0FF" />
+    </linearGradient>
+  </defs>
+
+  
+  <path d="M 154 112 L 238 196 L 166 196 L 118 148 Z" fill="url(#bottom-leg)" />
+
+  
+  <path d="M 154 112 L 166 124 C 154 134 140 142 126 156 L 118 148 Z" fill="#042E7D" opacity="0.72" />
+
+  
+  
+  <path d="M 24 48 L 58 14 L 58 102 L 24 136 Z" fill="url(#top-left-facet)" />
+  
+  <path d="M 58 14 L 146 14 L 58 102 Z" fill="url(#top-right-facet)" />
+
+  
+  
+  <path d="M 24 156 L 58 122 L 58 196 L 24 196 Z" fill="url(#bar-left-tip)" />
+
+  
+  <path d="M 58 122 L 112 68 L 154 112 L 70 196 L 58 196 Z" fill="url(#bar-mid)" />
+
+  
+  <path d="M 109 65 L 160 14 L 252 14 L 154 112 L 112 68 Z" fill="url(#bar-top-right)" />
+</g>
+</svg>
