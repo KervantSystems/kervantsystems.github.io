@@ -18,7 +18,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        {/* Habilita las animaciones de aparición; si el JS no arranca en 3 s, se quitan y todo queda visible */}
+        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!d.classList.contains('revelar-listo'))d.classList.remove('js')},3000)" }} />
+      </head>
       <body className={`${inter.variable} ${montserrat.variable} ${jetbrains.variable} font-sans antialiased`}>{children}</body>
     </html>
   );

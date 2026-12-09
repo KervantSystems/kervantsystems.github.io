@@ -1,5 +1,8 @@
 import Image from "next/image";
 import { sitio } from "@/contenido/sitio";
+import GloboPortada from "@/componentes/escena/GloboPortada";
+import { Aparecer, TituloPortada } from "@/componentes/ui/Animaciones";
+import { Revelar, Tarjeta } from "@/componentes/ui/Interaccion";
 
 const { portada, servicios, soluciones, proceso, proyectos, planes, nosotros, contacto, datosDeEjemplo, mostrarPrecios } = sitio;
 
@@ -21,82 +24,114 @@ const whatsapp = enlaceWhatsApp();
 const correo = !datosDeEjemplo && /^\S+@\S+\.\S+$/.test(contacto.correo) ? `mailto:${contacto.correo}` : null;
 const enlaceSeguro = (url: string) => (/^https:\/\/\S+$/i.test(url) ? url : null);
 
-function Titulo({ etiqueta, children, claro = false }: { etiqueta: string; children: React.ReactNode; claro?: boolean }) {
+function Titulo({ etiqueta, children }: { etiqueta: string; children: React.ReactNode }) {
   return (
-    <div className="mb-10 max-w-2xl">
-      <p className={`mb-2 text-xs font-semibold tracking-[0.2em] uppercase ${claro ? "text-cian" : "text-azul"}`}>{etiqueta}</p>
-      <h2 className={`text-3xl font-bold text-balance sm:text-4xl ${claro ? "text-white" : "text-marino"}`}>{children}</h2>
-    </div>
+    <Aparecer className="mb-12 max-w-2xl">
+      <p className="mb-3 flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-cian uppercase">
+        <span aria-hidden className="h-px w-8 bg-gradient-to-r from-transparent to-cian" />{etiqueta}
+      </p>
+      <h2 className="text-3xl font-bold text-balance text-white sm:text-4xl">{children}</h2>
+    </Aparecer>
   );
+}
+
+/** Halo de color difuso para dar profundidad al fondo de una sección. */
+function Halo({ className }: { className: string }) {
+  return <div aria-hidden className={`pointer-events-none absolute -z-10 rounded-full blur-3xl ${className}`} />;
 }
 
 export default function Inicio() {
   return (
     <>
+      <Revelar />
       {datosDeEjemplo && (
         <p className="bg-amber-100 px-4 py-2 text-center text-xs text-amber-900">
           Sitio en construcción: los precios, proyectos y datos de contacto que ve aquí son de ejemplo.
         </p>
       )}
 
-      <header className="sticky top-0 z-10 border-b border-white/10 bg-marino/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-fondo/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3">
           <a href="#inicio" aria-label="Kervant Systems, inicio">
             <Image src="/marca/logotipo-fondo-oscuro.svg" alt="Kervant Systems" width={170} height={47} priority />
           </a>
-          <nav className="hidden gap-6 text-sm text-slate-300 md:flex" aria-label="Secciones">
-            {SECCIONES.map(([ruta, nombre]) => <a key={ruta} href={ruta} className="transition hover:text-white">{nombre}</a>)}
+          <nav className="hidden gap-7 text-sm text-slate-300 md:flex" aria-label="Secciones">
+            {SECCIONES.map(([ruta, nombre]) => (
+              <a key={ruta} href={ruta} className="relative transition hover:text-white after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-cian after:transition-transform hover:after:scale-x-100">{nombre}</a>
+            ))}
           </nav>
           <a href="#contacto" className="boton px-4 py-2 text-sm">Contacto</a>
         </div>
       </header>
 
-      <main id="inicio">
+      <main id="inicio" className="overflow-x-clip">
         {/* Portada */}
-        <section className="relative overflow-hidden bg-marino text-white">
-          <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.07]"
-            style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "56px 56px" }} />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[1.25fr_1fr] md:py-28">
-            <div>
-              <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-cian uppercase">{portada.etiqueta}</p>
-              <h1 className="text-4xl leading-tight font-bold text-balance sm:text-5xl lg:text-6xl">{portada.titulo}</h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">{portada.texto}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#contacto" className="boton">{portada.boton}</a>
+        <section className="relative isolate overflow-hidden">
+          <div aria-hidden className="cuadricula pointer-events-none absolute inset-0 -z-10" />
+          <Halo className="top-1/4 right-[-10%] h-[36rem] w-[36rem] bg-azul/20" />
+          <Halo className="-top-40 -left-40 h-96 w-96 bg-cian/10" />
+
+          {/* El globo: a la derecha en pantallas grandes, detrás del texto en celulares */}
+          <div className="pointer-events-none absolute top-[-4%] right-[-30%] w-[110vw] opacity-80 sm:right-[-25%] sm:w-[85vw] md:top-1/2 md:right-[-14%] md:w-[min(62vw,820px)] md:-translate-y-1/2 md:opacity-100 lg:right-[-8%]">
+            <GloboPortada />
+          </div>
+
+          <div className="relative mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl items-end px-5 pt-[60vw] pb-16 md:items-center md:py-24">
+            <div className="max-w-xl md:max-w-[34rem]">
+              <Aparecer>
+                <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-cian/25 bg-cian/[0.06] px-3 py-1 text-xs font-semibold tracking-[0.2em] text-cian uppercase backdrop-blur">
+                  <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-cian shadow-[0_0_10px_var(--color-cian)]" />
+                  {portada.etiqueta}
+                </p>
+              </Aparecer>
+              <TituloPortada texto={portada.titulo}
+                className="text-4xl leading-[1.08] font-bold tracking-tight text-balance text-white drop-shadow-[0_2px_20px_rgb(4_10_24/0.8)] sm:text-5xl lg:text-6xl" />
+              <Aparecer retraso={0.5}>
+                <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-300">{portada.texto}</p>
+              </Aparecer>
+              <Aparecer retraso={0.65} className="mt-9 flex flex-wrap gap-3">
+                <a href="#contacto" className="boton">{portada.boton} <span aria-hidden>→</span></a>
                 <a href="#soluciones" className="boton-contorno">{portada.botonSecundario}</a>
-              </div>
-            </div>
-            <div className="hidden justify-self-center md:block">
-              <Image src="/marca/isotipo.svg" alt="" width={300} height={240} priority />
+              </Aparecer>
             </div>
           </div>
-          <div aria-hidden className="flex h-1.5"><span className="w-1/4 bg-cian" /><span className="flex-1 bg-azul" /></div>
+          <div aria-hidden className="separador" />
         </section>
 
         {/* Servicios */}
-        <section id="servicios" className="seccion">
-          <Titulo etiqueta="Servicios">Qué hacemos</Titulo>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {servicios.map((s, i) => (
-              <article key={s.titulo} className="rounded-2xl border border-linea bg-white p-6">
-                <span className="font-mono text-sm text-azul">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 text-lg font-semibold text-marino">{s.titulo}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.descripcion}</p>
-              </article>
-            ))}
+        <section id="servicios" className="relative isolate">
+          <Halo className="top-20 left-[-10%] h-80 w-80 bg-azul/10" />
+          <div className="seccion">
+            <Titulo etiqueta="Servicios">Qué hacemos</Titulo>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {servicios.map((s, i) => (
+                <Aparecer key={s.titulo} retraso={i * 0.08} className="h-full">
+                  <Tarjeta className="h-full">
+                    <span className="font-mono text-sm text-cian">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="mt-3 text-lg font-semibold text-white">{s.titulo}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{s.descripcion}</p>
+                  </Tarjeta>
+                </Aparecer>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Soluciones por tipo de negocio */}
-        <section id="soluciones" className="bg-white">
+        <section id="soluciones" className="relative isolate bg-fondo-2/40">
+          <Halo className="right-[-5%] bottom-0 h-96 w-96 bg-cian/[0.07]" />
           <div className="seccion">
             <Titulo etiqueta="Soluciones">Una solución para cada tipo de negocio</Titulo>
-            <dl className="divide-y divide-linea border-y border-linea">
-              {soluciones.map((s) => (
-                <div key={s.negocio} className="grid gap-1 py-5 sm:grid-cols-[220px_1fr] sm:gap-8">
-                  <dt className="font-titulo text-lg font-semibold text-marino">{s.negocio}</dt>
-                  <dd className="leading-relaxed text-slate-600">{s.incluye}</dd>
-                </div>
+            <dl className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
+              {soluciones.map((s, i) => (
+                <Aparecer key={s.negocio} retraso={i * 0.05}
+                  className="group grid gap-1 py-6 transition-colors hover:bg-white/[0.02] sm:grid-cols-[240px_1fr] sm:gap-8 sm:px-3">
+                  <dt className="flex items-center gap-3 font-titulo text-lg font-semibold text-white">
+                    <span aria-hidden className="h-2 w-2 rounded-full bg-azul transition group-hover:bg-cian group-hover:shadow-[0_0_12px_var(--color-cian)]" />
+                    {s.negocio}
+                  </dt>
+                  <dd className="pl-5 leading-relaxed text-slate-400 sm:pl-0">{s.incluye}</dd>
+                </Aparecer>
               ))}
             </dl>
             <p className="mt-6 text-sm text-slate-500">¿Su negocio no está en la lista? Lo revisamos en el diagnóstico.</p>
@@ -104,16 +139,19 @@ export default function Inicio() {
         </section>
 
         {/* Cómo trabajamos */}
-        <section className="bg-marino text-white">
+        <section className="relative isolate">
+          <div aria-hidden className="cuadricula pointer-events-none absolute inset-0 -z-10 opacity-60" />
           <div className="seccion">
-            <Titulo etiqueta="Método" claro>Cómo trabajamos</Titulo>
+            <Titulo etiqueta="Método">Cómo trabajamos</Titulo>
             <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {proceso.map((p, i) => (
-                <li key={p.paso} className="border-t-2 border-cian pt-4">
+                <Aparecer key={p.paso} como="li" retraso={i * 0.12} className="relative pt-5">
+                  <span aria-hidden className="absolute top-0 left-0 h-0.5 w-full bg-gradient-to-r from-cian via-azul to-transparent" />
+                  <span aria-hidden className="absolute -top-[5px] left-0 h-3 w-3 rounded-full bg-cian shadow-[0_0_14px_var(--color-cian)]" />
                   <span className="font-mono text-sm text-cian">Paso {i + 1}</span>
-                  <h3 className="mt-1 text-lg font-semibold">{p.paso}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{p.texto}</p>
-                </li>
+                  <h3 className="mt-1 text-lg font-semibold text-white">{p.paso}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.texto}</p>
+                </Aparecer>
               ))}
             </ol>
           </div>
@@ -121,52 +159,60 @@ export default function Inicio() {
 
         {/* Proyectos */}
         {proyectos.length > 0 && (
-          <section id="proyectos" className="seccion">
-            <Titulo etiqueta="Proyectos">Lo que hemos construido</Titulo>
-            <div className="grid gap-5 md:grid-cols-3">
-              {proyectos.map((p) => {
-                const enlace = enlaceSeguro(p.enlace);
-                return (
-                  <article key={p.nombre} className="flex flex-col rounded-2xl border border-linea bg-white p-6">
-                    <div className="flex items-center justify-between gap-3 text-xs">
-                      <span className="font-semibold tracking-wide text-azul uppercase">{p.sector}</span>
-                      <span className="rounded-full bg-nieve px-2.5 py-0.5 text-slate-600">{p.estado}</span>
-                    </div>
-                    <h3 className="mt-3 text-lg font-semibold text-marino">{p.nombre}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{p.descripcion}</p>
-                    {enlace && <a href={enlace} target="_blank" rel="noreferrer" className="mt-4 text-sm font-medium text-azul hover:underline">Ver proyecto →</a>}
-                  </article>
-                );
-              })}
+          <section id="proyectos" className="relative isolate bg-fondo-2/40">
+            <Halo className="top-10 left-1/3 h-80 w-80 bg-azul/10" />
+            <div className="seccion">
+              <Titulo etiqueta="Proyectos">Lo que hemos construido</Titulo>
+              <div className="grid gap-5 md:grid-cols-3">
+                {proyectos.map((p, i) => {
+                  const enlace = enlaceSeguro(p.enlace);
+                  return (
+                    <Aparecer key={p.nombre} como="article" retraso={i * 0.08} className="h-full">
+                      <Tarjeta className="flex h-full flex-col">
+                        <div className="flex items-center justify-between gap-3 text-xs">
+                          <span className="font-semibold tracking-wide text-cian uppercase">{p.sector}</span>
+                          <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-slate-300">{p.estado}</span>
+                        </div>
+                        <h3 className="mt-3 text-lg font-semibold text-white">{p.nombre}</h3>
+                        <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{p.descripcion}</p>
+                        {enlace && <a href={enlace} target="_blank" rel="noreferrer" className="mt-4 text-sm font-medium text-cian hover:underline">Ver proyecto →</a>}
+                      </Tarjeta>
+                    </Aparecer>
+                  );
+                })}
+              </div>
             </div>
           </section>
         )}
 
         {/* Planes */}
-        <section id="planes" className="bg-white">
+        <section id="planes" className="relative isolate">
+          <Halo className="top-1/3 left-1/2 h-[30rem] w-[30rem] -translate-x-1/2 bg-azul/[0.12]" />
           <div className="seccion">
             <Titulo etiqueta="Planes">Elija por dónde empezar</Titulo>
-            <div className="grid gap-5 md:grid-cols-3">
-              {planes.map((p) => (
-                <article key={p.nombre} className={`flex flex-col rounded-2xl border p-6 ${p.destacado ? "border-azul bg-nieve ring-1 ring-azul" : "border-linea bg-white"}`}>
-                  {p.destacado && <span className="mb-3 self-start rounded-full bg-azul px-3 py-0.5 text-xs font-medium text-white">El más elegido</span>}
-                  <h3 className="text-xl font-bold text-marino">{p.nombre}</h3>
-                  <p className="mt-1 text-sm text-slate-600">{p.paraQuien}</p>
-                  {mostrarPrecios ? (
-                    <div className="mt-5">
-                      <p className="font-titulo text-3xl font-bold text-marino tabular-nums">{p.mensualidad}<span className="text-sm font-normal text-slate-500"> /mes</span></p>
-                      <p className="mt-1 text-sm text-slate-500">Instalación: {p.instalacion}</p>
-                    </div>
-                  ) : (
-                    <p className="mt-5 font-titulo text-lg font-semibold text-marino">Solicitar cotización</p>
-                  )}
-                  <ul className="mt-5 flex-1 space-y-2 text-sm text-slate-700">
-                    {p.incluye.map((x) => (
-                      <li key={x} className="flex gap-2"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-azul" />{x}</li>
-                    ))}
-                  </ul>
-                  <a href="#contacto" className={`mt-6 ${p.destacado ? "boton" : "boton-claro"}`}>Me interesa</a>
-                </article>
+            <div className="grid items-stretch gap-5 md:grid-cols-3">
+              {planes.map((p, i) => (
+                <Aparecer key={p.nombre} retraso={i * 0.1} className="h-full">
+                  <Tarjeta destacada={p.destacado} className="flex h-full flex-col">
+                    {p.destacado && <span className="mb-3 self-start rounded-full bg-azul px-3 py-0.5 text-xs font-medium text-white shadow-[0_0_20px_rgb(0_102_255/0.6)]">El más elegido</span>}
+                    <h3 className="text-xl font-bold text-white">{p.nombre}</h3>
+                    <p className="mt-1 text-sm text-slate-400">{p.paraQuien}</p>
+                    {mostrarPrecios ? (
+                      <div className="mt-5">
+                        <p className="font-titulo text-3xl font-bold text-white tabular-nums">{p.mensualidad}<span className="text-sm font-normal text-slate-400"> /mes</span></p>
+                        <p className="mt-1 text-sm text-slate-500">Instalación: {p.instalacion}</p>
+                      </div>
+                    ) : (
+                      <p className="mt-5 font-titulo text-lg font-semibold text-white">Solicitar cotización</p>
+                    )}
+                    <ul className="mt-5 flex-1 space-y-2 text-sm text-slate-300">
+                      {p.incluye.map((x) => (
+                        <li key={x} className="flex gap-2"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cian" />{x}</li>
+                      ))}
+                    </ul>
+                    <a href="#contacto" className={`mt-6 ${p.destacado ? "boton" : "boton-claro"}`}>Me interesa</a>
+                  </Tarjeta>
+                </Aparecer>
               ))}
             </div>
             <p className="mt-6 text-sm text-slate-500">{sitio.notaPlanes}</p>
@@ -174,54 +220,60 @@ export default function Inicio() {
         </section>
 
         {/* Nosotros */}
-        <section id="nosotros" className="seccion">
-          <div className="grid gap-10 md:grid-cols-[1.2fr_1fr]">
+        <section id="nosotros" className="relative isolate bg-fondo-2/40">
+          <div className="seccion grid gap-10 md:grid-cols-[1.2fr_1fr]">
             <div>
               <Titulo etiqueta="Nosotros">{nosotros.titulo}</Titulo>
-              <p className="-mt-4 text-lg leading-relaxed text-slate-700">{nosotros.texto}</p>
+              <Aparecer><p className="-mt-4 text-lg leading-relaxed text-slate-300">{nosotros.texto}</p></Aparecer>
             </div>
             <ul className="space-y-5 self-end">
-              {nosotros.valores.map((v) => (
-                <li key={v.nombre} className="border-l-2 border-azul pl-4">
-                  <h3 className="font-semibold text-marino">{v.nombre}</h3>
-                  <p className="text-sm text-slate-600">{v.texto}</p>
-                </li>
+              {nosotros.valores.map((v, i) => (
+                <Aparecer key={v.nombre} como="li" retraso={i * 0.1} className="border-l-2 border-cian/70 pl-4">
+                  <h3 className="font-semibold text-white">{v.nombre}</h3>
+                  <p className="text-sm text-slate-400">{v.texto}</p>
+                </Aparecer>
               ))}
             </ul>
           </div>
         </section>
 
         {/* Contacto */}
-        <section id="contacto" className="bg-marino text-white">
+        <section id="contacto" className="relative isolate overflow-hidden">
+          <div aria-hidden className="separador" />
+          <Halo className="-bottom-40 left-1/4 h-[28rem] w-[28rem] bg-azul/20" />
           <div className="seccion grid gap-10 md:grid-cols-2">
             <div>
-              <Titulo etiqueta="Contacto" claro>{contacto.titulo}</Titulo>
-              <p className="-mt-4 text-lg leading-relaxed text-slate-300">{contacto.texto}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <Titulo etiqueta="Contacto">{contacto.titulo}</Titulo>
+              <Aparecer><p className="-mt-4 text-lg leading-relaxed text-slate-300">{contacto.texto}</p></Aparecer>
+              <Aparecer retraso={0.1} className="mt-8 flex flex-wrap gap-3">
                 {whatsapp ? <a href={whatsapp} target="_blank" rel="noreferrer" className="boton">Escribir por WhatsApp</a>
                   : <span className="boton cursor-not-allowed opacity-60" aria-disabled="true">WhatsApp disponible pronto</span>}
                 {correo && <a href={correo} className="boton-contorno">Enviar un correo</a>}
-              </div>
+              </Aparecer>
             </div>
-            <dl className="grid content-start gap-5 text-sm sm:grid-cols-2">
-              <div><dt className="text-slate-400">WhatsApp</dt><dd className="mt-1 font-mono text-base">{contacto.whatsapp}</dd></div>
-              <div><dt className="text-slate-400">Correo</dt><dd className="mt-1 text-base break-all">{contacto.correo}</dd></div>
-              <div><dt className="text-slate-400">Ubicación</dt><dd className="mt-1 text-base">{contacto.ciudad}</dd></div>
-              <div><dt className="text-slate-400">Horario</dt><dd className="mt-1 text-base">{contacto.horario}</dd></div>
-              {contacto.instagram && (
-                <div><dt className="text-slate-400">Instagram</dt>
-                  <dd className="mt-1 text-base"><a href={`https://instagram.com/${contacto.instagram}`} target="_blank" rel="noreferrer" className="hover:underline">@{contacto.instagram}</a></dd></div>
-              )}
-              {contacto.github && (
-                <div><dt className="text-slate-400">GitHub</dt>
-                  <dd className="mt-1 text-base"><a href={`https://github.com/${contacto.github}`} target="_blank" rel="noreferrer" className="hover:underline">github.com/{contacto.github}</a></dd></div>
-              )}
-            </dl>
+            <Aparecer retraso={0.15}>
+              <Tarjeta>
+                <dl className="grid content-start gap-5 text-sm sm:grid-cols-2">
+                  <div><dt className="text-slate-500">WhatsApp</dt><dd className="mt-1 font-mono text-base text-white">{contacto.whatsapp}</dd></div>
+                  <div><dt className="text-slate-500">Correo</dt><dd className="mt-1 text-base break-all text-white">{contacto.correo}</dd></div>
+                  <div><dt className="text-slate-500">Ubicación</dt><dd className="mt-1 text-base text-white">{contacto.ciudad}</dd></div>
+                  <div><dt className="text-slate-500">Horario</dt><dd className="mt-1 text-base text-white">{contacto.horario}</dd></div>
+                  {contacto.instagram && (
+                    <div><dt className="text-slate-500">Instagram</dt>
+                      <dd className="mt-1 text-base text-white"><a href={`https://instagram.com/${contacto.instagram}`} target="_blank" rel="noreferrer" className="hover:underline">@{contacto.instagram}</a></dd></div>
+                  )}
+                  {contacto.github && (
+                    <div><dt className="text-slate-500">GitHub</dt>
+                      <dd className="mt-1 text-base text-white"><a href={`https://github.com/${contacto.github}`} target="_blank" rel="noreferrer" className="hover:underline">github.com/{contacto.github}</a></dd></div>
+                  )}
+                </dl>
+              </Tarjeta>
+            </Aparecer>
           </div>
         </section>
       </main>
 
-      <footer className="bg-[#071632] text-slate-400">
+      <footer className="border-t border-white/[0.06] bg-[#030712] text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm">
           <div className="flex items-center gap-3">
             <Image src="/marca/isotipo.svg" alt="" width={26} height={21} />
