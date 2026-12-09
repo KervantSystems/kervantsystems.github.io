@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { sitio } from "@/contenido/sitio";
+import Destellos from "@/componentes/escena/Destellos";
 import GloboPortada from "@/componentes/escena/GloboPortada";
 import { Aparecer, TituloPortada } from "@/componentes/ui/Animaciones";
 import { Revelar, Tarjeta } from "@/componentes/ui/Interaccion";
@@ -51,7 +52,7 @@ export default function Inicio() {
       )}
 
       <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-fondo/70 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 lg:px-8">
           <a href="#inicio" aria-label="Kervant Systems, inicio">
             <Image src="/marca/logotipo-fondo-oscuro.svg" alt="Kervant Systems" width={170} height={47} priority />
           </a>
@@ -70,14 +71,16 @@ export default function Inicio() {
           <div aria-hidden className="cuadricula pointer-events-none absolute inset-0 -z-10" />
           <Halo className="top-1/4 right-[-10%] h-[36rem] w-[36rem] bg-azul/20" />
           <Halo className="-top-40 -left-40 h-96 w-96 bg-cian/10" />
+          <Halo className="bottom-[-10rem] left-[30%] hidden h-[26rem] w-[40rem] bg-azul/[0.12] md:block" />
+          <Destellos className="absolute inset-0 -z-10 h-full w-full" />
 
           {/* El globo: a la derecha en pantallas grandes, detrás del texto en celulares */}
-          <div className="pointer-events-none absolute top-[-4%] right-[-30%] w-[110vw] opacity-80 sm:right-[-25%] sm:w-[85vw] md:top-1/2 md:right-[-14%] md:w-[min(62vw,820px)] md:-translate-y-1/2 md:opacity-100 lg:right-[-8%]">
+          <div className="pointer-events-none absolute top-[-4%] right-[-30%] w-[110vw] opacity-80 sm:right-[-25%] sm:w-[85vw] md:top-1/2 md:right-[-14%] md:w-[min(62vw,820px)] md:-translate-y-1/2 md:opacity-100 lg:right-auto lg:left-[50%] lg:w-[min(58vw,1040px,105svh)] xl:left-[46%] 2xl:left-[47%]">
             <GloboPortada />
           </div>
 
-          <div className="relative mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl items-end px-5 pt-[60vw] pb-16 md:items-center md:py-24">
-            <div className="max-w-xl md:max-w-[34rem]">
+          <div className="relative mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-7xl items-end px-5 pt-[60vw] pb-16 md:items-center md:py-24 lg:px-8">
+            <div className="max-w-xl md:max-w-[34rem] lg:max-w-[38rem] xl:max-w-[40rem]">
               <Aparecer>
                 <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-cian/25 bg-cian/[0.06] px-3 py-1 text-xs font-semibold tracking-[0.2em] text-cian uppercase backdrop-blur">
                   <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-cian shadow-[0_0_10px_var(--color-cian)]" />
@@ -85,14 +88,26 @@ export default function Inicio() {
                 </p>
               </Aparecer>
               <TituloPortada texto={portada.titulo}
-                className="text-4xl leading-[1.08] font-bold tracking-tight text-balance text-white drop-shadow-[0_2px_20px_rgb(4_10_24/0.8)] sm:text-5xl lg:text-6xl" />
+                className="text-4xl leading-[1.08] font-bold tracking-tight text-balance text-white drop-shadow-[0_2px_20px_rgb(4_10_24/0.8)] sm:text-5xl lg:text-6xl xl:text-7xl" />
               <Aparecer retraso={0.5}>
-                <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-300">{portada.texto}</p>
+                <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-300 xl:max-w-xl xl:text-xl">{portada.texto}</p>
               </Aparecer>
               <Aparecer retraso={0.65} className="mt-9 flex flex-wrap gap-3">
                 <a href="#contacto" className="boton">{portada.boton} <span aria-hidden>→</span></a>
                 <a href="#soluciones" className="boton-contorno">{portada.botonSecundario}</a>
               </Aparecer>
+              {portada.destacados.length > 0 && (
+                <Aparecer retraso={0.8}>
+                  <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/[0.08] pt-6 text-sm text-slate-400">
+                    {portada.destacados.map((d) => (
+                      <li key={d} className="flex items-center gap-2">
+                        <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 text-cian"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="m3.5 8.5 3 3 6-7" /></svg>
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </Aparecer>
+              )}
             </div>
           </div>
           <div aria-hidden className="separador" />
@@ -274,7 +289,7 @@ export default function Inicio() {
       </main>
 
       <footer className="border-t border-white/[0.06] bg-[#030712] text-slate-500">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm lg:px-8">
           <div className="flex items-center gap-3">
             <Image src="/marca/isotipo.svg" alt="" width={26} height={21} />
             <span>{sitio.marca.nombre} · {sitio.marca.eslogan}</span>

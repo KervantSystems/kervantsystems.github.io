@@ -38,7 +38,7 @@ h1, h2, h3 {
 
 @layer components {
   .seccion {
-    @apply mx-auto max-w-6xl px-5 py-20 md:py-28;
+    @apply mx-auto max-w-7xl px-5 py-20 md:py-28 lg:px-8;
   }
   .boton {
     @apply inline-flex items-center justify-center gap-2 rounded-lg bg-azul px-5 py-3 font-medium text-white transition;

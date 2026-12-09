@@ -37,6 +37,7 @@ const verticePuntos = /* glsl */ `
   attribute float aAzar;
   varying float vBrillo;
   varying float vFrente;
+  varying float vDestello;
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     // Qué tanto mira el punto hacia la cámara: los del borde se ven más tenues
@@ -45,7 +46,9 @@ const verticePuntos = /* glsl */ `
     // Parpadeo suave, distinto para cada punto
     float parpadeo = 0.55 + 0.45 * sin(uTiempo * (0.6 + aAzar * 1.8) + aAzar * 40.0);
     vBrillo = mix(0.45, 1.0, parpadeo);
-    gl_PointSize = uTamano * (0.8 + aAzar * 0.5) * (3.0 / -mv.z);
+    // Uno de cada ocho puntos se enciende de vez en cuando con un destello breve
+    vDestello = step(0.875, aAzar) * pow(max(0.0, sin(uTiempo * 0.45 + aAzar * 731.0)), 48.0);
+    gl_PointSize = uTamano * (0.8 + aAzar * 0.5) * (1.0 + vDestello * 2.6) * (3.0 / -mv.z);
     gl_Position = projectionMatrix * mv;
   }
 `;
@@ -54,12 +57,15 @@ const fragmentoPuntos = /* glsl */ `
   uniform vec3 uColorB;
   varying float vBrillo;
   varying float vFrente;
+  varying float vDestello;
   void main() {
     float d = length(gl_PointCoord - 0.5);
     if (d > 0.5) discard;
     float suave = smoothstep(0.5, 0.0, d);
     vec3 color = mix(uColorA, uColorB, vFrente * vBrillo);
-    gl_FragColor = vec4(color, suave * vBrillo * (0.25 + 0.75 * vFrente));
+    color = mix(color, vec3(0.92, 0.98, 1.0), vDestello * smoothstep(0.3, 0.0, d));
+    float alfa = suave * vBrillo * (0.25 + 0.75 * vFrente);
+    gl_FragColor = vec4(color, max(alfa, vDestello * suave * vFrente));
   }
 `;
 
@@ -254,6 +260,70 @@ function Ciudades({ posiciones }: { posiciones: Float32Array }) {
   );
 }
 
+/* ---------- Órbitas con satélites ---------- */
+
+const verticeOrbita = /* glsl */ `
+  attribute float aT;
+  varying float vT;
+  void main() {
+    vT = aT;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+const fragmentoOrbita = /* glsl */ `
+  uniform float uTiempo;
+  uniform float uVelocidad;
+  uniform float uFase;
+  varying float vT;
+  void main() {
+    // Trazo tenue del anillo y un satélite que lo recorre dejando estela
+    float cabeza = fract(uTiempo * uVelocidad + uFase);
+    float tras = fract(cabeza - vT);
+    float estela = pow(1.0 - tras, 14.0);
+    vec3 color = mix(vec3(0.0, 0.35, 1.0), vec3(0.65, 0.95, 1.0), estela);
+    gl_FragColor = vec4(color, 0.16 + estela * 0.85);
+  }
+`;
+
+function Orbita({ radio, inclinacion, velocidad, fase }: {
+  radio: number; inclinacion: [number, number, number]; velocidad: number; fase: number;
+}) {
+  const satelite = useRef<THREE.Mesh>(null);
+  const geometria = useMemo(() => {
+    const N = 256, pos = new Float32Array(N * 3), t = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2;
+      pos.set([Math.cos(a) * radio, 0, Math.sin(a) * radio], i * 3);
+      t[i] = i / N;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("aT", new THREE.BufferAttribute(t, 1));
+    return g;
+  }, [radio]);
+  const uniforms = useMemo(() => ({ uTiempo: { value: 0 }, uVelocidad: { value: velocidad }, uFase: { value: fase } }), [velocidad, fase]);
+
+  useFrame((_, dt) => {
+    const u = uniforms.uTiempo;
+    u.value += dt;
+    const a = ((u.value * velocidad + fase) % 1) * Math.PI * 2;
+    satelite.current?.position.set(Math.cos(a) * radio, 0, Math.sin(a) * radio);
+  });
+
+  return (
+    <group rotation={inclinacion}>
+      <lineLoop geometry={geometria}>
+        <shaderMaterial vertexShader={verticeOrbita} fragmentShader={fragmentoOrbita} uniforms={uniforms}
+          transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+      </lineLoop>
+      <mesh ref={satelite}>
+        <sphereGeometry args={[0.012, 12, 12]} />
+        <meshBasicMaterial color="#d8f6ff" toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
 /* ---------- Partículas de fondo ---------- */
 
 function Particulas({ cantidad }: { cantidad: number }) {
@@ -313,6 +383,12 @@ function Globo({ coords, movil }: { coords: number[]; movil: boolean }) {
         <Tierra coords={coords} tamano={movil ? 6.5 : 5.5} />
         <Arcos />
       </group>
+      {/* Las órbitas no giran con la Tierra: cada una lleva su propio ritmo. En celular se omiten
+          porque el globo queda detrás del texto */}
+      {!movil && <>
+        <Orbita radio={1.42} inclinacion={[1.25, 0, 0.35]} velocidad={0.05} fase={0} />
+        <Orbita radio={1.58} inclinacion={[1.85, 0.2, -0.5]} velocidad={-0.035} fase={0.4} />
+      </>}
     </group>
   );
 }
@@ -330,7 +406,7 @@ export default function Escena({ coords, movil, activa, alListo }: {
 
   return (
     <Canvas
-      camera={{ position: [0, 0, 3.1], fov: 45 }}
+      camera={{ position: [0, 0, 4], fov: 45 }}
       dpr={movil ? [1, 1.5] : [1, 2]}
       frameloop={activa ? "always" : "never"}
       gl={{ antialias: !movil, alpha: true, powerPreference: "high-performance" }}

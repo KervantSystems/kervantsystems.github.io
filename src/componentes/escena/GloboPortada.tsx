@@ -53,7 +53,8 @@ export default function GloboPortada() {
       <img src="/globo/globo.svg" alt="" width={600} height={600} fetchPriority="high"
         className={`absolute inset-[5.5%] h-[89%] w-[89%] transition-opacity duration-1000 ${lista ? "opacity-0" : "opacity-90"}`} />
       {coords && (
-        <div className={`absolute inset-0 transition-opacity duration-1000 ${lista ? "opacity-100" : "opacity-0"}`}>
+        // El lienzo es 30 % más grande que el globo (la cámara se alejó en proporción) para que quepan las órbitas
+        <div className={`absolute -inset-[15%] transition-opacity duration-1000 ${lista ? "opacity-100" : "opacity-0"}`}>
           <Escena coords={coords} movil={movil} activa={visible} alListo={() => setLista(true)} />
         </div>
       )}

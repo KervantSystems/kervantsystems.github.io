@@ -30,6 +30,8 @@ export const sitio = {
       "Diseñamos herramientas sencillas para que lleve el control de su negocio desde el celular: quién entró, cuánto se vendió y qué quedó pendiente.",
     boton: "Solicitar una demostración",
     botonSecundario: "Ver soluciones",
+    /** Frases cortas que aparecen bajo los botones de la portada. Déjala vacía ([]) para ocultarlas. */
+    destacados: ["Diagnóstico sin costo", "Periodo de prueba", "Soporte por WhatsApp"],
   },
 
   servicios: [
