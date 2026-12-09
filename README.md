@@ -1,6 +1,6 @@
 # Kervant Systems · Sitio web
 
-Sitio público de [Kervant Systems](https://kervantsystems.github.io): quiénes somos, qué hacemos, las soluciones por tipo de negocio, proyectos, planes y contacto.
+Sitio público de [Kervant Systems](https://kervantsystems.com): quiénes somos, qué hacemos, las soluciones por tipo de negocio, proyectos, planes y contacto.
 
 Es un sitio estático hecho con Next.js y Tailwind CSS, publicado con GitHub Pages.
 

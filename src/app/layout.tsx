@@ -8,7 +8,7 @@ const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kervantsystems.github.io"),
+  metadataBase: new URL("https://kervantsystems.com"),
   title: `${sitio.marca.nombre} · ${sitio.portada.titulo}`,
   description: sitio.marca.descripcion,
   // Mientras el contenido sea de ejemplo, se pide a los buscadores que no indexen el sitio
