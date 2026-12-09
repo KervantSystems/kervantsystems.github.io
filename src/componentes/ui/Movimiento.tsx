@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import "lenis/dist/lenis.css";
 
 /**
  * Efectos ligados al scroll, para toda la página:

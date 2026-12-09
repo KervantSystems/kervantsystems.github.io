@@ -151,7 +151,7 @@ export default function Inicio() {
                 </Aparecer>
               ))}
             </dl>
-            <p className="mt-6 text-sm text-slate-500">¿Su negocio no está en la lista? Lo revisamos en el diagnóstico.</p>
+            <p className="mt-6 text-sm text-slate-400">¿Su negocio no está en la lista? Lo revisamos en el diagnóstico.</p>
           </div>
         </section>
 
@@ -228,7 +228,7 @@ export default function Inicio() {
                     {mostrarPrecios ? (
                       <div className="mt-5">
                         <p className="font-titulo text-3xl font-bold text-white tabular-nums">{p.mensualidad}<span className="text-sm font-normal text-slate-400"> /mes</span></p>
-                        <p className="mt-1 text-sm text-slate-500">Instalación: {p.instalacion}</p>
+                        <p className="mt-1 text-sm text-slate-400">Instalación: {p.instalacion}</p>
                       </div>
                     ) : (
                       <p className="mt-5 font-titulo text-lg font-semibold text-white">Solicitar cotización</p>
@@ -243,7 +243,7 @@ export default function Inicio() {
                 </Aparecer>
               ))}
             </div>
-            <p className="mt-6 text-sm text-slate-500">{sitio.notaPlanes}</p>
+            <p className="mt-6 text-sm text-slate-400">{sitio.notaPlanes}</p>
           </div>
         </section>
 
@@ -282,16 +282,16 @@ export default function Inicio() {
             <Aparecer retraso={0.15}>
               <Tarjeta>
                 <dl className="grid content-start gap-5 text-sm sm:grid-cols-2">
-                  <div><dt className="text-slate-500">WhatsApp</dt><dd className="mt-1 font-mono text-base text-white">{contacto.whatsapp}</dd></div>
-                  <div><dt className="text-slate-500">Correo</dt><dd className="mt-1 text-base break-all text-white">{contacto.correo}</dd></div>
-                  <div><dt className="text-slate-500">Ubicación</dt><dd className="mt-1 text-base text-white">{contacto.ciudad}</dd></div>
-                  <div><dt className="text-slate-500">Horario</dt><dd className="mt-1 text-base text-white">{contacto.horario}</dd></div>
+                  <div><dt className="text-slate-400">WhatsApp</dt><dd className="mt-1 font-mono text-base text-white">{contacto.whatsapp}</dd></div>
+                  <div><dt className="text-slate-400">Correo</dt><dd className="mt-1 text-base break-all text-white">{contacto.correo}</dd></div>
+                  <div><dt className="text-slate-400">Ubicación</dt><dd className="mt-1 text-base text-white">{contacto.ciudad}</dd></div>
+                  <div><dt className="text-slate-400">Horario</dt><dd className="mt-1 text-base text-white">{contacto.horario}</dd></div>
                   {contacto.instagram && (
-                    <div><dt className="text-slate-500">Instagram</dt>
+                    <div><dt className="text-slate-400">Instagram</dt>
                       <dd className="mt-1 text-base text-white"><a href={`https://instagram.com/${contacto.instagram}`} target="_blank" rel="noreferrer" className="hover:underline">@{contacto.instagram}</a></dd></div>
                   )}
                   {contacto.github && (
-                    <div><dt className="text-slate-500">GitHub</dt>
+                    <div><dt className="text-slate-400">GitHub</dt>
                       <dd className="mt-1 text-base text-white"><a href={`https://github.com/${contacto.github}`} target="_blank" rel="noreferrer" className="hover:underline">github.com/{contacto.github}</a></dd></div>
                   )}
                 </dl>
@@ -301,7 +301,7 @@ export default function Inicio() {
         </section>
       </main>
 
-      <footer className="border-t border-white/[0.06] bg-[#030712] text-slate-500">
+      <footer className="border-t border-white/[0.06] bg-[#030712] text-slate-400">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm lg:px-8">
           <div className="flex items-center gap-3">
             <Image src="/marca/isotipo.svg" alt="" width={26} height={21} />

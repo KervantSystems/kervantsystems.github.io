@@ -27,6 +27,14 @@ pnpm dev      # http://localhost:3000
 pnpm build    # genera el sitio estático en out/
 ```
 
+## Globo 3D y animaciones
+
+La portada muestra un globo 3D hecho con three.js ([`src/componentes/escena/`](src/componentes/escena/)):
+
+- Se carga después del resto de la página y solo si el equipo puede con él. Quienes piden reducir el movimiento, tienen activado el ahorro de datos, usan un celular Android de gama baja o un navegador sin WebGL ven la imagen fija [`public/globo/globo.svg`](public/globo/globo.svg).
+- Los puntos del mapa y esa imagen salen de `node scripts/generar-globo.mjs` (datos de Natural Earth, dominio público). Solo hay que volver a correrlo si cambia la densidad de puntos o el encuadre.
+- Las animaciones de aparición y de scroll están en CSS ([`globals.css`](src/app/globals.css)) y en [`src/componentes/ui/`](src/componentes/ui/). Sin JavaScript, la página se ve completa.
+
 ## Publicación
 
 El flujo [`.github/workflows/publicar.yml`](.github/workflows/publicar.yml) construye el sitio y lo publica en GitHub Pages con cada cambio en `main`.

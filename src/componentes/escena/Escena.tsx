@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 /** Ciudades que se conectan con Bogotá: [nombre, latitud, longitud]. */
@@ -407,9 +407,28 @@ function Globo({ coords, movil }: { coords: number[]; movil: boolean }) {
   );
 }
 
+/**
+ * Compila los shaders en segundo plano (sin bloquear la página) antes del primer cuadro.
+ * Donde el navegador no puede compilar en paralelo, compileAsync igual reparte el trabajo.
+ */
+function Precompilar({ alListo }: { alListo: () => void }) {
+  const { gl, scene, camera } = useThree();
+  const aviso = useRef(alListo);
+  aviso.current = alListo;
+  useEffect(() => {
+    let vivo = true;
+    gl.compileAsync(scene, camera)
+      .catch(() => {})
+      .then(() => { if (vivo) aviso.current(); });
+    return () => { vivo = false; };
+  }, [gl, scene, camera]);
+  return null;
+}
+
 export default function Escena({ coords, movil, activa, alListo }: {
   coords: number[]; movil: boolean; activa: boolean; alListo: () => void;
 }) {
+  const [compilada, setCompilada] = useState(false);
   // En celulares se usa la mitad de los puntos
   const puntos = useMemo(() => {
     if (!movil) return coords;
@@ -418,17 +437,24 @@ export default function Escena({ coords, movil, activa, alListo }: {
     return r;
   }, [coords, movil]);
 
+  const aviso = useRef(alListo);
+  aviso.current = alListo;
+  useEffect(() => {
+    // Se avisa que está lista un cuadro después de empezar a dibujar, para que el fundido no muestre un lienzo vacío
+    if (compilada) requestAnimationFrame(() => requestAnimationFrame(() => aviso.current()));
+  }, [compilada]);
+
   return (
     <Canvas
       camera={{ position: [0, 0, 4], fov: 45 }}
       dpr={movil ? [1, 1.5] : [1, 2]}
-      frameloop={activa ? "always" : "never"}
+      frameloop={activa && compilada ? "always" : "never"}
       gl={{ antialias: !movil, alpha: true, powerPreference: "high-performance" }}
-      onCreated={() => requestAnimationFrame(alListo)}
       aria-hidden
     >
       <Globo coords={puntos} movil={movil} />
       <Particulas cantidad={movil ? 250 : 700} />
+      <Precompilar alListo={() => setCompilada(true)} />
     </Canvas>
   );
 }

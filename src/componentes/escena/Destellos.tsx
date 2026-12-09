@@ -20,6 +20,18 @@ export default function Destellos({ className = "" }: { className?: string }) {
     const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const tactil = window.matchMedia("(pointer: coarse)").matches;
 
+    // Cada partícula se dibuja copiando una imagen ya hecha (mucho más barato que trazar un círculo por partícula)
+    const sprite = (color: string) => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 32;
+      const g = c.getContext("2d")!;
+      const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      grad.addColorStop(0, color); grad.addColorStop(0.25, color); grad.addColorStop(0.5, color + "40"); grad.addColorStop(1, color + "00");
+      g.fillStyle = grad; g.fillRect(0, 0, 32, 32);
+      return c;
+    };
+    const SPRITE_AZUL = sprite("#3d8bff"), SPRITE_CIAN = sprite("#5fe3ff");
+
     let ancho = 0, alto = 0, dpr = 1;
     let particulas: Particula[] = [];
     const fugaces: Fugaz[] = [];
@@ -45,10 +57,11 @@ export default function Destellos({ className = "" }: { className?: string }) {
     const dibujar = (t: number, dt: number) => {
       ctx.clearRect(0, 0, ancho, alto);
 
-      // Líneas tipo constelación entre el mouse y las partículas cercanas
+      // Líneas tipo constelación entre el mouse y las partículas cercanas (solo si el mouse está sobre la portada)
       const RADIO = 150;
       ctx.lineWidth = 0.6;
-      for (const p of particulas) {
+      const conMouse = mouse.x > -RADIO && mouse.x < ancho + RADIO && mouse.y > -RADIO && mouse.y < alto + RADIO;
+      if (conMouse) for (const p of particulas) {
         const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
         if (d < RADIO) {
           ctx.strokeStyle = `rgba(0, 190, 255, ${(1 - d / RADIO) * 0.35})`;
@@ -62,16 +75,18 @@ export default function Destellos({ className = "" }: { className?: string }) {
         if (p.x < -5) p.x = ancho + 5; else if (p.x > ancho + 5) p.x = -5;
         const brillo = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * p.vel + p.fase)) ** 2;
         ctx.globalAlpha = brillo * (p.r > 1.2 ? 0.95 : 0.6);
-        ctx.fillStyle = p.cian ? "#5fe3ff" : "#3d8bff";
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        const img = p.cian ? SPRITE_CIAN : SPRITE_AZUL;
+        const t2 = p.r * 4; // el sprite tiene el núcleo en su cuarto central
+        ctx.drawImage(img, p.x - t2, p.y - t2, t2 * 2, t2 * 2);
         // Las más grandes tienen un halo y una cruz de luz cuando están en su punto más brillante
         if (p.r > 1.2 && brillo > 0.8) {
           const k = (brillo - 0.8) / 0.2;
+          ctx.fillStyle = p.cian ? "#5fe3ff" : "#3d8bff";
           ctx.globalAlpha = k * 0.5;
           ctx.fillRect(p.x - p.r * 5, p.y - 0.4, p.r * 10, 0.8);
           ctx.fillRect(p.x - 0.4, p.y - p.r * 5, 0.8, p.r * 10);
-          ctx.globalAlpha = k * 0.18;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = k * 0.3;
+          ctx.drawImage(img, p.x - p.r * 8, p.y - p.r * 8, p.r * 16, p.r * 16);
         }
       }
       ctx.globalAlpha = 1;
@@ -106,11 +121,13 @@ export default function Destellos({ className = "" }: { className?: string }) {
     if (quieto) { dibujar(0, 0); return; }
 
     let visible = true, cuadro = 0, previo = performance.now();
+    const intervalo = tactil ? 1000 / 30 - 2 : 0; // en celular basta con 30 cuadros por segundo
     const ciclo = (ahora: number) => {
+      cuadro = requestAnimationFrame(ciclo);
+      if (ahora - previo < intervalo) return;
       const dt = Math.min((ahora - previo) / 1000, 0.05);
       previo = ahora;
       dibujar(ahora / 1000, dt);
-      cuadro = requestAnimationFrame(ciclo);
     };
     const iniciar = () => { if (!cuadro && visible) { previo = performance.now(); cuadro = requestAnimationFrame(ciclo); } };
     const parar = () => { cancelAnimationFrame(cuadro); cuadro = 0; };

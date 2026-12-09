@@ -102,6 +102,21 @@ h1, h2, h3 {
   }
 }
 
+/* Estilos que pide Lenis (copiados de lenis/dist/lenis.css para no cargar un CSS aparte que bloquea el render) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 /* Efectos ligados al scroll (ver Movimiento.tsx). --p va de 0 a 1.
    En la portada el valor por defecto es 0 (sin JS se ve en su sitio); en la línea de tiempo es 1 (todo encendido). */
 .globo-salida {
