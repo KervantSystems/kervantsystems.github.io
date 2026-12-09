@@ -353,6 +353,19 @@ function Globo({ coords, movil }: { coords: number[]; movil: boolean }) {
   const inclinacion = useRef<THREE.Group>(null);
   const giro = useRef<THREE.Group>(null);
   const puntero = useRef({ x: 0, y: 0 });
+  const impulso = useRef(0);
+
+  // Al hacer scroll el globo toma un impulso de giro, que se va frenando solo
+  useEffect(() => {
+    let previo = window.scrollY;
+    const desplazar = () => {
+      const y = window.scrollY;
+      impulso.current = Math.max(-0.6, Math.min(0.6, impulso.current + (y - previo) * 0.0012));
+      previo = y;
+    };
+    window.addEventListener("scroll", desplazar, { passive: true });
+    return () => window.removeEventListener("scroll", desplazar);
+  }, []);
 
   // Se sigue el mouse en toda la ventana, no solo sobre el lienzo
   useEffect(() => {
@@ -365,7 +378,8 @@ function Globo({ coords, movil }: { coords: number[]; movil: boolean }) {
   }, []);
 
   useFrame((_, dt) => {
-    if (giro.current) giro.current.rotation.y += dt * 0.06;
+    if (giro.current) giro.current.rotation.y += dt * (0.06 + impulso.current);
+    impulso.current *= Math.exp(-dt * 2.5);
     const g = inclinacion.current;
     if (g) {
       // Inclinación base, más un parallax suave hacia el mouse

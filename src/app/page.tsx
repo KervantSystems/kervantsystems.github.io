@@ -4,6 +4,7 @@ import Destellos from "@/componentes/escena/Destellos";
 import GloboPortada from "@/componentes/escena/GloboPortada";
 import { Aparecer, TituloPortada } from "@/componentes/ui/Animaciones";
 import { Revelar, Tarjeta } from "@/componentes/ui/Interaccion";
+import { Movimiento } from "@/componentes/ui/Movimiento";
 
 const { portada, servicios, soluciones, proceso, proyectos, planes, nosotros, contacto, datosDeEjemplo, mostrarPrecios } = sitio;
 
@@ -45,6 +46,7 @@ export default function Inicio() {
   return (
     <>
       <Revelar />
+      <Movimiento />
       {datosDeEjemplo && (
         <p className="bg-amber-100 px-4 py-2 text-center text-xs text-amber-900">
           Sitio en construcción: los precios, proyectos y datos de contacto que ve aquí son de ejemplo.
@@ -67,7 +69,7 @@ export default function Inicio() {
 
       <main id="inicio" className="overflow-x-clip">
         {/* Portada */}
-        <section className="relative isolate overflow-hidden">
+        <section data-progreso="salida" className="relative isolate overflow-hidden">
           <div aria-hidden className="cuadricula pointer-events-none absolute inset-0 -z-10" />
           <Halo className="top-1/4 right-[-10%] h-[36rem] w-[36rem] bg-azul/20" />
           <Halo className="-top-40 -left-40 h-96 w-96 bg-cian/10" />
@@ -76,11 +78,11 @@ export default function Inicio() {
 
           {/* El globo: a la derecha en pantallas grandes, detrás del texto en celulares */}
           <div className="pointer-events-none absolute top-[-4%] right-[-30%] w-[110vw] opacity-80 sm:right-[-25%] sm:w-[85vw] md:top-1/2 md:right-[-14%] md:w-[min(62vw,820px)] md:-translate-y-1/2 md:opacity-100 lg:right-auto lg:left-[50%] lg:w-[min(58vw,1040px,105svh)] xl:left-[46%] 2xl:left-[47%]">
-            <GloboPortada />
+            <div className="globo-salida"><GloboPortada /></div>
           </div>
 
           <div className="relative mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-7xl items-end px-5 pt-[60vw] pb-16 md:items-center md:py-24 lg:px-8">
-            <div className="max-w-xl md:max-w-[34rem] lg:max-w-[38rem] xl:max-w-[40rem]">
+            <div className="texto-salida max-w-xl md:max-w-[34rem] lg:max-w-[38rem] xl:max-w-[40rem]">
               <Aparecer>
                 <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-cian/25 bg-cian/[0.06] px-3 py-1 text-xs font-semibold tracking-[0.2em] text-cian uppercase backdrop-blur">
                   <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-cian shadow-[0_0_10px_var(--color-cian)]" />
@@ -158,17 +160,28 @@ export default function Inicio() {
           <div aria-hidden className="cuadricula pointer-events-none absolute inset-0 -z-10 opacity-60" />
           <div className="seccion">
             <Titulo etiqueta="Método">Cómo trabajamos</Titulo>
-            <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {proceso.map((p, i) => (
-                <Aparecer key={p.paso} como="li" retraso={i * 0.12} className="relative pt-5">
-                  <span aria-hidden className="absolute top-0 left-0 h-0.5 w-full bg-gradient-to-r from-cian via-azul to-transparent" />
-                  <span aria-hidden className="absolute -top-[5px] left-0 h-3 w-3 rounded-full bg-cian shadow-[0_0_14px_var(--color-cian)]" />
-                  <span className="font-mono text-sm text-cian">Paso {i + 1}</span>
-                  <h3 className="mt-1 text-lg font-semibold text-white">{p.paso}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.texto}</p>
-                </Aparecer>
-              ))}
-            </ol>
+            <div data-progreso="recorrido" className="relative" style={{ "--n": proceso.length } as React.CSSProperties}>
+              {/* Pista y relleno de la línea: se llena con el scroll */}
+              <div aria-hidden className="absolute top-1 bottom-2 left-[5px] w-px bg-white/10 lg:top-[5px] lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto">
+                <div className="linea-relleno absolute inset-0 bg-gradient-to-b from-cian via-azul to-cian shadow-[0_0_12px_var(--color-cian)] lg:bg-gradient-to-r" />
+              </div>
+              <ol className="grid gap-10 pl-9 lg:grid-cols-4 lg:gap-8 lg:pt-8 lg:pl-0">
+                {proceso.map((p, i) => (
+                  <Aparecer key={p.paso} como="li" retraso={i * 0.12} className="relative">
+                    <div className="paso" style={{ "--i": i } as React.CSSProperties}>
+                      <span aria-hidden className="absolute top-1 -left-9 h-[11px] w-[11px] rounded-full border border-white/25 bg-fondo lg:-top-8 lg:left-0">
+                        <span className="paso-punto absolute -inset-px rounded-full bg-cian shadow-[0_0_16px_var(--color-cian)]" />
+                      </span>
+                      <div className="paso-texto">
+                        <span className="font-mono text-sm text-cian">Paso {i + 1}</span>
+                        <h3 className="mt-1 text-lg font-semibold text-white">{p.paso}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.texto}</p>
+                      </div>
+                    </div>
+                  </Aparecer>
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
 

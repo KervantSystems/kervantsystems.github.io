@@ -18,7 +18,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth; /* Lenis lo desactiva mientras está activo */
   scroll-padding-top: 5rem;
 }
 
@@ -99,6 +99,40 @@ h1, h2, h3 {
     background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%);
+  }
+}
+
+/* Efectos ligados al scroll (ver Movimiento.tsx). --p va de 0 a 1.
+   En la portada el valor por defecto es 0 (sin JS se ve en su sitio); en la línea de tiempo es 1 (todo encendido). */
+.globo-salida {
+  transform: translate3d(0, calc(var(--p, 0) * 22%), 0) scale(calc(1 - var(--p, 0) * 0.2));
+  opacity: calc(1 - var(--p, 0) * 0.9);
+}
+.texto-salida {
+  transform: translate3d(0, calc(var(--p, 0) * -90px), 0);
+  opacity: calc(1 - var(--p, 0) * 1.4);
+}
+
+/* Línea de tiempo de "Cómo trabajamos": vertical en celular, horizontal desde lg */
+.linea-relleno {
+  transform: scaleY(var(--p, 1));
+  transform-origin: top;
+}
+.paso {
+  /* Cada paso se enciende cuando la línea llega a él: --i es su posición y --n el total */
+  --a: clamp(0, calc((var(--p, 1) * var(--n) - var(--i)) * 5), 1);
+}
+.paso-punto {
+  opacity: var(--a);
+  transform: scale(calc(0.4 + var(--a) * 0.6));
+}
+.paso-texto {
+  opacity: calc(0.35 + var(--a) * 0.65);
+}
+@media (width >= 64rem) {
+  .linea-relleno {
+    transform: scaleX(var(--p, 1));
+    transform-origin: left;
   }
 }
 
