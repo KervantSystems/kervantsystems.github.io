@@ -17,6 +17,8 @@ concurrency:
 jobs:
   construir:
     runs-on: ubuntu-latest
+    env:
+      DEMOS_APP_ID: ${{ secrets.DEMOS_APP_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -26,6 +28,41 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+
+      # ── Demos ──────────────────────────────────────────────────────────
+      # El código de cada demo vive en un repositorio PRIVADO de la
+      # organización Kervant-Systems. Aquí solo se descarga para compilarlo:
+      # a este repositorio y al sitio llega únicamente el resultado compilado.
+      # El acceso es con una GitHub App de solo lectura; sus credenciales son
+      # los secretos DEMOS_APP_ID y DEMOS_APP_PRIVATE_KEY. Sin ellos, el
+      # portafolio se publica igual, sin demos.
+      - name: Acceso a los repositorios de las demos
+        id: demos
+        if: env.DEMOS_APP_ID != ''
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.DEMOS_APP_ID }}
+          private-key: ${{ secrets.DEMOS_APP_PRIVATE_KEY }}
+          owner: Kervant-Systems
+          repositories: Parqueadero-demo
+
+      - name: Descargar la demo del parqueadero
+        if: steps.demos.outputs.token != ''
+        uses: actions/checkout@v4
+        with:
+          repository: Kervant-Systems/Parqueadero-demo
+          token: ${{ steps.demos.outputs.token }}
+          path: .demos/parqueadero
+          persist-credentials: false
+
+      - name: Compilar la demo del parqueadero
+        if: steps.demos.outputs.token != ''
+        working-directory: .demos/parqueadero/frontend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build:demo --base=proyectos/parqueadero
+          mkdir -p "$GITHUB_WORKSPACE/out/proyectos"
+          cp -r out "$GITHUB_WORKSPACE/out/proyectos/parqueadero"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
