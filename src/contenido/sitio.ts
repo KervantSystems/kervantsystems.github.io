@@ -141,7 +141,7 @@ export const sitio = {
     titulo: "Hablemos de su negocio",
     texto: "Cuéntenos qué necesita. La primera visita y el diagnóstico no tienen costo.",
     /** Celular colombiano de 10 dígitos. */
-    whatsapp: "300 000 0000",
+    whatsapp: "300 131 8889",
     mensajeWhatsApp: "Hola, quiero conocer las soluciones de Kervant Systems.",
     correo: "contacto@ejemplo.com",
     ciudad: "Bogotá, Colombia",
