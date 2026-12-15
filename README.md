@@ -1,46 +1,51 @@
-# Kervant Systems · Sitio web
+# Kervant Systems
 
-Sitio público de [Kervant Systems](https://kervantsystems.com): quiénes somos, qué hacemos, las soluciones por tipo de negocio, proyectos, planes y contacto.
+**El núcleo de la innovación.**
 
-Es un sitio estático hecho con Next.js y Tailwind CSS, publicado con GitHub Pages.
+Kervant Systems es un emprendimiento de Bogotá que desarrolla software para negocios locales: parqueaderos, barberías, talleres, veterinarias y restaurantes. Muchos de estos negocios todavía llevan su operación en cuadernos, hojas de cálculo o de memoria, y no tienen presencia en internet. Nuestro trabajo es darles una herramienta sencilla, hecha para su tipo de negocio, que les ahorre tiempo y les muestre con claridad cómo va.
 
-## Cambiar el contenido
+Este repositorio contiene el sitio web público: **[kervantsystems.github.io](https://kervantsystems.github.io)**.
 
-Todo el contenido está en un solo archivo: [`src/contenido/sitio.ts`](src/contenido/sitio.ts).
+## Qué hacemos
 
-Ahí se editan los textos, los servicios, los proyectos, los precios y los datos de contacto. Al subir el cambio a la rama `main`, el sitio se publica solo en uno o dos minutos.
+- **Software por tipo de negocio.** Una solución lista para cada nicho, que se configura con los precios, servicios y forma de trabajar de cada cliente.
+- **Automatización.** Menos tareas repetitivas y menos control a mano.
+- **Integración.** Conectamos las herramientas y los datos que el negocio ya usa.
+- **Presencia digital.** Página del negocio, ficha de Google Maps y contacto directo por WhatsApp.
 
-Dos interruptores al inicio de ese archivo:
+## Soluciones por nicho
 
-| Opción | Qué hace |
+| Negocio | Lo que resolvemos |
 |---|---|
-| `datosDeEjemplo` | Mientras sea `true`, el sitio avisa que la información es de ejemplo, no enlaza el WhatsApp ni el correo y pide a los buscadores que no lo indexen. Se pasa a `false` cuando los datos sean reales. |
-| `mostrarPrecios` | Si es `false`, los planes dicen "Solicitar cotización" en lugar del precio. |
+| **Parqueaderos** | Entradas y salidas por placa desde el celular, cobro automático por tiempo, tiquete y cierre de caja por turno, con el resumen al WhatsApp del dueño. |
+| **Barberías** | Agenda en línea para compartir en redes, agenda por barbero, recordatorios por WhatsApp y cálculo de comisiones. |
+| **Talleres** | Orden de servicio con fotos del vehículo al recibirlo, cotización por WhatsApp e historial por placa. |
+| **Veterinarias** | Historia clínica, carné de vacunas digital, citas y recordatorios de vacunas y desparasitación. |
+| **Restaurantes** | Menú con código QR, pedidos directos por WhatsApp sin comisiones de plataformas y cierre de caja. |
 
-## Trabajar en local
+## Cómo trabajamos
 
-Requiere Node.js 22 y pnpm.
+1. **Diagnóstico.** Conocemos el negocio y lo que hay que resolver primero.
+2. **Propuesta.** Una solución estándar del nicho, ajustada a la necesidad y al presupuesto.
+3. **Prueba.** El negocio usa el sistema durante un periodo de prueba antes de comprometerse.
+4. **Puesta en marcha.** Instalación, capacitación y acompañamiento.
+5. **Soporte.** Atención por WhatsApp, mantenimiento y mejoras continuas.
 
-```
-pnpm install
-pnpm dev      # http://localhost:3000
-pnpm build    # genera el sitio estático en out/
-```
+Se paga una instalación y una mensualidad, en tres planes:
 
-## Globo 3D y animaciones
+- **Presencia:** el negocio visible en internet.
+- **Operación:** el software del nicho con capacitación y soporte. Es el plan principal.
+- **Pro:** varias sedes, reportes avanzados e integraciones.
 
-La portada muestra un globo 3D hecho con three.js ([`src/componentes/escena/`](src/componentes/escena/)):
+## Aspectos técnicos
 
-- Se carga después del resto de la página y solo si el equipo puede con él. Quienes piden reducir el movimiento, tienen activado el ahorro de datos, usan un celular Android de gama baja o un navegador sin WebGL ven la imagen fija [`public/globo/globo.svg`](public/globo/globo.svg).
-- Los puntos del mapa y esa imagen salen de `node scripts/generar-globo.mjs` (datos de Natural Earth, dominio público). Solo hay que volver a correrlo si cambia la densidad de puntos o el encuadre.
-- Las animaciones de aparición y de scroll están en CSS ([`globals.css`](src/app/globals.css)) y en [`src/componentes/ui/`](src/componentes/ui/). Sin JavaScript, la página se ve completa.
+- **Aplicaciones web.** Funcionan en el computador, la tableta o el celular, sin instalar nada en cada equipo.
+- **En la nube o en el local.** El mismo sistema puede funcionar en la nube o instalado en un equipo del negocio, para que siga operando aunque se caiga el internet.
+- **Respaldo y soporte remoto.** Copias de seguridad diarias y atención a distancia sin necesidad de visitas.
+- **Los datos son del cliente.** Cada negocio tiene su información separada, protegida y disponible para llevársela cuando quiera.
 
-## Publicación
+## Contacto
 
-El flujo [`.github/workflows/publicar.yml`](.github/workflows/publicar.yml) construye el sitio y lo publica en GitHub Pages con cada cambio en `main`.
-
-Para que funcione, en el repositorio debe estar elegido **Settings → Pages → Source: GitHub Actions**.
-
-## Marca
-
-Los colores, las tipografías y el logotipo siguen el manual de identidad de Kervant Systems: azul corporativo `#0B1F44`, azul tecnológico `#0066FF` y cian `#00D4FF`; Montserrat para títulos e Inter para texto.
+- **WhatsApp:** +57 300 131 8889
+- **Ciudad:** Bogotá, Colombia
+- **Horario:** lunes a sábado, 8:00 a. m. a 6:00 p. m.
